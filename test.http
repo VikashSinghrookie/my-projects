@@ -1,0 +1,12 @@
+### Summarize a document
+# @name summarizeRequest
+POST http://localhost:3000/summarize
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="document"; filename="my-document.txt"
+Content-Type: text/plain
+
+< ./sample.txt
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
