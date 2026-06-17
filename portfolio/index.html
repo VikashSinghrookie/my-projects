@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikas Babu | Cloud Architect & Full-Stack Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0f1b29',
+                        cyan: '#2496ED',
+                        'cyan-dim': '#1d7bb8',
+                        purple: '#FF9900',
+                        lightbg: '#f8fafc',
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                        'glass-dark': 'rgba(15, 27, 41, 0.6)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-lightbg dark:bg-obsidian text-gray-800 dark:text-gray-200 transition-colors duration-500 overflow-x-hidden font-sans antialiased">
+
+    <!-- Background Effects -->
+    <div id="tsparticles" class="fixed inset-0 z-0 pointer-events-none transition-opacity duration-1000"></div>
+    
+    <!-- Light Mode animated clouds/blobs -->
+    <div id="light-mode-bg" class="fixed inset-0 z-0 pointer-events-none opacity-0 transition-opacity duration-700 overflow-hidden">
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-cyan-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+    
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="fixed top-6 right-6 z-50 p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-cyan/50 hover:scale-110 transition-all duration-300 group">
+        <i class="fas fa-moon dark:hidden text-purple-600 text-xl group-hover:rotate-12 transition-transform"></i>
+        <i class="fas fa-sun hidden dark:inline-block text-cyan text-xl group-hover:rotate-12 transition-transform"></i>
+    </button>
+
+    <!-- Chaos Control Panel -->
+    <div class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-row gap-4 hidden md:flex">
+        <button id="btn-gravity" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-red-500/50 hover:scale-110 transition-all duration-300 group relative" title="Zero Gravity Drop">
+            <i class="fas fa-arrow-down text-red-500 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-red-500 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-red-500/50">Drop Everything</span>
+        </button>
+        <button id="btn-warp" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-blue-500/50 hover:scale-110 transition-all duration-300 group relative" title="Warp Drive">
+            <i class="fas fa-meteor text-blue-500 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-blue-500 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-blue-500/50">Warp Speed</span>
+        </button>
+        <button id="btn-hacker" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-green-500/50 hover:scale-110 transition-all duration-300 group relative" title="Hacker Mode">
+            <i class="fas fa-terminal text-green-500 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-green-500 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-green-500/50">Hacker Mode</span>
+        </button>
+        <button id="btn-sonic" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-white/50 hover:scale-110 transition-all duration-300 group relative" title="Sonic Boom">
+            <i class="fas fa-bullseye text-white text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-white font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/50">Sonic Boom</span>
+        </button>
+        <button id="btn-ascension" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-purple-500/50 hover:scale-110 transition-all duration-300 group relative" title="Ascension">
+            <i class="fas fa-cube text-purple-500 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-purple-500 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-purple-500/50">Ascension</span>
+        </button>
+        <button id="btn-rave" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-pink-500/50 hover:scale-110 transition-all duration-300 group relative" title="Neon Rave">
+            <i class="fas fa-bolt text-pink-500 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-pink-500 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-pink-500/50">Neon Rave</span>
+        </button>
+        <button id="btn-void" class="p-4 rounded-full glass-panel cursor-pointer shadow-lg hover:shadow-gray-400/50 hover:scale-110 transition-all duration-300 group relative" title="The Void">
+            <i class="fas fa-hurricane text-gray-400 text-xl"></i>
+            <span class="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-obsidian text-gray-400 font-mono text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-gray-400/50">The Void</span>
+        </button>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 lg:px-12 py-12">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-start pt-10">
+            <div class="hero-content">
+                <h2 class="text-cyan font-mono text-lg md:text-xl mb-4 typing-effect">&gt; system.init()</h2>
+                <h1 class="glitch-text relative inline-block text-5xl md:text-8xl font-extrabold tracking-tighter mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-cyan-500 dark:from-purple dark:to-cyan drop-shadow-lg" data-text="Vikash Singh">
+                    Vikash Singh
+                </h1>
+                <p class="text-xl md:text-2xl max-w-2xl text-gray-600 dark:text-gray-400 mb-8 font-light">
+                    <span class="text-cyan font-mono">&lt;</span> Cloud Architect, Backend Maestro & Full-Stack Developer <span class="text-cyan font-mono">/&gt;</span>
+                </p>
+                
+                <div class="flex gap-6 mt-4">
+                    <a href="https://github.com" target="_blank" class="social-icon glass-btn p-4 rounded-full text-2xl hover:text-cyan hover:shadow-[0_0_15px_rgba(102,252,241,0.5)] transition-all">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon glass-btn p-4 rounded-full text-2xl hover:text-cyan hover:shadow-[0_0_15px_rgba(102,252,241,0.5)] transition-all">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://leetcode.com" target="_blank" class="social-icon glass-btn p-4 rounded-full text-2xl hover:text-cyan hover:shadow-[0_0_15px_rgba(102,252,241,0.5)] transition-all">
+                        <i class="fas fa-code"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center opacity-70">
+                <span class="text-sm font-mono mb-2 text-gray-500 dark:text-gray-400">Scroll to deploy</span>
+                <i class="fas fa-chevron-down text-2xl text-cyan"></i>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience" class="min-h-screen py-20 flex flex-col justify-center">
+            <h2 class="section-title text-4xl md:text-5xl font-bold mb-16 border-b-2 border-cyan/30 pb-4 inline-block"><span class="text-cyan font-mono text-3xl mr-2">01.</span> Experience</h2>
+            
+            <div class="relative border-l-2 border-purple/30 pl-8 space-y-12 ml-4">
+                
+                <!-- VLED Lab -->
+                <div class="exp-card relative glass-panel p-8 rounded-2xl hover-glow group cursor-pointer" onclick="openModal('VLED Lab Internship', '<p class=\'mb-4\'><strong class=\'text-cyan\'>Role:</strong> Summer Intern 2026</p><p class=\'mb-4\'><strong class=\'text-cyan\'>Duration:</strong> Starts June 1, 2026</p><p class=\'text-gray-300\'>Assigned contributor working on real, consequential, open-source software for India-centric problems.</p>')">
+                    <div class="absolute -left-[41px] top-8 w-5 h-5 bg-obsidian border-4 border-cyan rounded-full group-hover:scale-150 transition-transform shadow-[0_0_10px_#66fcf1]"></div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-cyan transition-colors">Summer Intern 2026</h3>
+                    <h4 class="text-lg text-purple-600 dark:text-purple mb-2">Vicharanashala Lab for Education Design (VLED Lab), IIT Ropar</h4>
+                    <p class="text-gray-500 dark:text-gray-400 font-mono text-sm mb-4">June 1, 2026 - Present</p>
+                    <p class="text-gray-700 dark:text-gray-300">Contributor working on real, consequential, open-source software for India-centric problems.</p>
+                    <button class="mt-4 px-4 py-2 border border-cyan/50 text-cyan rounded-lg hover:bg-cyan/10 transition-colors text-sm font-mono">View Details</button>
+                </div>
+
+                <!-- Decode Labs -->
+                <div class="exp-card relative glass-panel p-8 rounded-2xl hover-glow group cursor-pointer" onclick="openModal('Decode Labs Internship', '<p class=\'mb-4\'><strong class=\'text-cyan\'>Role:</strong> Cloud Computing (AWS/Azure) Intern</p><p class=\'mb-4\'><strong class=\'text-cyan\'>Duration:</strong> June 17, 2026 - July 17, 2026</p><p class=\'text-gray-300\'>Remote/Virtual position focusing on hands-on industry experience and mentor-led projects in AWS and Azure environments.</p>')">
+                    <div class="absolute -left-[41px] top-8 w-5 h-5 bg-obsidian border-4 border-purple rounded-full group-hover:scale-150 transition-transform shadow-[0_0_10px_#c026d3]"></div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-purple transition-colors">Cloud Computing (AWS/Azure) Intern</h3>
+                    <h4 class="text-lg text-purple-600 dark:text-purple mb-2">Decode Labs</h4>
+                    <p class="text-gray-500 dark:text-gray-400 font-mono text-sm mb-4">June 17, 2026 - July 17, 2026</p>
+                    <p class="text-gray-700 dark:text-gray-300">Remote/Virtual position focusing on hands-on industry experience and mentor-led projects.</p>
+                    <button class="mt-4 px-4 py-2 border border-purple/50 text-purple-600 dark:text-purple rounded-lg hover:bg-purple/10 transition-colors text-sm font-mono">View Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="min-h-screen py-20">
+            <h2 class="section-title text-4xl md:text-5xl font-bold mb-16 border-b-2 border-cyan/30 pb-4 inline-block"><span class="text-cyan font-mono text-3xl mr-2">02.</span> Featured Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border border-transparent hover:border-cyan/50 shadow-lg">
+                    <div class="h-48 bg-gradient-to-br from-obsidian to-purple/20 relative overflow-hidden flex items-center justify-center">
+                        <i class="fas fa-network-wired text-6xl text-cyan opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"></i>
+                        <div class="absolute inset-0 bg-cyan/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 relative">
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-cyan transition-colors">Scalable Financial Digital Twin System</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm">Designed a microservices-based financial digital twin simulating real-time bank accounts. Built a live Digital Twin Engine for risk analysis.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono px-2 py-1 bg-cyan/10 text-cyan rounded">Spring Boot</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-cyan/10 text-cyan rounded">PostgreSQL</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-cyan/10 text-cyan rounded">Docker</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-cyan/10 text-cyan rounded">Microservices</span>
+                        </div>
+                        <button class="w-full py-3 bg-cyan/20 hover:bg-cyan/40 text-cyan-600 dark:text-cyan font-bold rounded-lg transition-colors flex justify-center items-center gap-2" onclick="openModal('Financial Digital Twin', '<p class=\'text-gray-300 leading-relaxed mb-4\'>A highly scalable microservices architecture simulating real-time bank accounts. It features a live Digital Twin Engine specifically built for advanced risk analysis.</p><ul class=\'list-disc pl-5 text-gray-400 space-y-2 mb-6\'><li>Containerized 6 independent services using Docker.</li><li>Backend built with Spring Boot.</li><li>Database layer utilizes PostgreSQL.</li><li>Event-driven risk analysis in real-time.</li></ul><a href=\'#\' class=\'inline-block px-6 py-3 bg-cyan text-obsidian font-bold rounded-lg hover:shadow-[0_0_20px_#66fcf1] transition-all\'>View GitHub Repo</a>')">
+                            View Project <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border border-transparent hover:border-purple/50 shadow-lg">
+                    <div class="h-48 bg-gradient-to-br from-obsidian to-cyan/20 relative overflow-hidden flex items-center justify-center">
+                        <i class="fas fa-store text-6xl text-purple opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"></i>
+                        <div class="absolute inset-0 bg-purple/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 relative">
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-purple transition-colors">GLA Exchange</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm">A full-stack campus marketplace platform. Features real-time chat, Google OAuth, automated product expiry, and SEO-optimized deployment.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono px-2 py-1 bg-purple/10 text-purple-600 dark:text-purple rounded">React</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-purple/10 text-purple-600 dark:text-purple rounded">Node.js</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-purple/10 text-purple-600 dark:text-purple rounded">MongoDB</span>
+                            <span class="text-xs font-mono px-2 py-1 bg-purple/10 text-purple-600 dark:text-purple rounded">Socket.io</span>
+                        </div>
+                        <button class="w-full py-3 bg-purple/20 hover:bg-purple/40 text-purple-700 dark:text-purple font-bold rounded-lg transition-colors flex justify-center items-center gap-2" onclick="openModal('GLA Exchange', '<p class=\'text-gray-300 leading-relaxed mb-4\'>A comprehensive campus marketplace platform facilitating student-to-student commerce safely.</p><ul class=\'list-disc pl-5 text-gray-400 space-y-2 mb-6\'><li>Built with MERN Stack + Socket.io.</li><li>Real-time peer-to-peer chat functionality.</li><li>Secure Google OAuth integration.</li><li>Automated product expiry logic.</li><li>Deployed on Render with full SEO optimization.</li></ul><a href=\'#\' class=\'inline-block px-6 py-3 bg-purple text-white font-bold rounded-lg hover:shadow-[0_0_20px_#c026d3] transition-all\'>View Live Demo</a>')">
+                            View Project <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Tree & Education -->
+        <section id="skills-edu" class="min-h-screen py-20 flex flex-col md:flex-row gap-12">
+            <!-- Education -->
+            <div class="flex-1">
+                <h2 class="section-title text-4xl font-bold mb-12 border-b-2 border-cyan/30 pb-4 inline-block"><span class="text-cyan font-mono text-3xl mr-2">03.</span> Education</h2>
+                <div class="space-y-8">
+                    <div class="edu-item glass-panel p-6 rounded-xl hover:border-cyan/50 border border-transparent transition-colors">
+                        <h3 class="text-xl font-bold">B.Tech in Computer Science and Engineering</h3>
+                        <p class="text-cyan-600 dark:text-cyan font-mono text-sm my-1">G.L.A University, Mathura</p>
+                        <p class="text-gray-500 text-sm mb-2">2024 - 2028 | <span class="text-purple-600 dark:text-purple font-bold">CGPA: 8.5/10.0</span></p>
+                    </div>
+                    <div class="edu-item glass-panel p-6 rounded-xl hover:border-cyan/50 border border-transparent transition-colors">
+                        <h3 class="text-xl font-bold">Intermediate (Science)</h3>
+                        <p class="text-cyan-600 dark:text-cyan font-mono text-sm my-1">KVM Public Senior Secondary School, Sikar</p>
+                        <p class="text-gray-500 text-sm">2023 | 80%</p>
+                    </div>
+                    <div class="edu-item glass-panel p-6 rounded-xl hover:border-cyan/50 border border-transparent transition-colors">
+                        <h3 class="text-xl font-bold">Class X</h3>
+                        <p class="text-cyan-600 dark:text-cyan font-mono text-sm my-1">MBS International School, Bharatpur</p>
+                        <p class="text-gray-500 text-sm">2021 | 94.8%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Matrix -->
+            <div class="flex-1">
+                <h2 class="section-title text-4xl font-bold mb-12 border-b-2 border-purple/30 pb-4 inline-block"><span class="text-purple font-mono text-3xl mr-2">04.</span> Skills Matrix</h2>
+                
+                <div class="skills-container grid grid-cols-1 gap-6">
+                    <div class="skill-category glass-panel p-6 rounded-xl relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 text-6xl text-cyan/10 group-hover:scale-110 transition-transform"><i class="fas fa-cloud"></i></div>
+                        <h3 class="text-lg font-mono text-cyan mb-3">DevOps & Cloud</h3>
+                        <div class="flex flex-wrap gap-2 relative z-10">
+                            <span class="skill-tag">AWS (EC2, S3, Lambda, RDS, IAM, VPC, CloudFront)</span>
+                            <span class="skill-tag">GCP</span>
+                            <span class="skill-tag">Oracle Cloud</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Git</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category glass-panel p-6 rounded-xl relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 text-6xl text-purple/10 group-hover:scale-110 transition-transform"><i class="fas fa-server"></i></div>
+                        <h3 class="text-lg font-mono text-purple mb-3">Backend & Arch</h3>
+                        <div class="flex flex-wrap gap-2 relative z-10">
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">REST API</span>
+                            <span class="skill-tag">Microservices</span>
+                            <span class="skill-tag">Event-Driven Architecture</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category glass-panel p-6 rounded-xl relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 text-6xl text-cyan/10 group-hover:scale-110 transition-transform"><i class="fas fa-code"></i></div>
+                        <h3 class="text-lg font-mono text-cyan mb-3">Languages & DBs</h3>
+                        <div class="flex flex-wrap gap-2 relative z-10">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">C/C++</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Bash</span>
+                            <span class="skill-tag border-purple/50 text-purple">PostgreSQL</span>
+                            <span class="skill-tag border-purple/50 text-purple">MySQL</span>
+                            <span class="skill-tag border-purple/50 text-purple">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements -->
+        <section id="certifications" class="py-20">
+            <h2 class="section-title text-4xl md:text-5xl font-bold mb-16 border-b-2 border-cyan/30 pb-4 inline-block text-center w-full md:w-auto"><span class="text-cyan font-mono text-3xl mr-2">05.</span> Certifications</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cert 1 -->
+                <div class="cert-card glass-panel p-6 rounded-2xl text-center cursor-pointer hover:shadow-[0_0_20px_rgba(102,252,241,0.3)] transition-all group" onclick="openModal('Oracle Cloud Certified', '<div class=\'flex flex-col items-center\'><i class=\'fas fa-cloud text-6xl text-cyan mb-6\'></i><h3 class=\'text-2xl font-bold mb-2\'>Oracle Cloud Infrastructure 2025</h3><p class=\'text-gray-400 mb-6\'>Certified Foundations Associate</p><button class=\'px-6 py-2 bg-cyan text-obsidian font-bold rounded hover:scale-105 transition-transform\'>View Certificate</button></div>')">
+                    <i class="fas fa-cloud text-4xl text-cyan mb-4 group-hover:scale-125 transition-transform"></i>
+                    <h3 class="font-bold text-sm">Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h3>
+                </div>
+                <!-- Cert 2 -->
+                <div class="cert-card glass-panel p-6 rounded-2xl text-center cursor-pointer hover:shadow-[0_0_20px_rgba(192,38,211,0.3)] transition-all group" onclick="openModal('AWS Academy', '<div class=\'flex flex-col items-center\'><i class=\'fab fa-aws text-6xl text-purple mb-6\'></i><h3 class=\'text-2xl font-bold mb-2\'>AWS Academy Graduate</h3><p class=\'text-gray-400 mb-6\'>Cloud Foundations</p><button class=\'px-6 py-2 bg-purple text-white font-bold rounded hover:scale-105 transition-transform\'>View Certificate</button></div>')">
+                    <i class="fab fa-aws text-4xl text-purple mb-4 group-hover:scale-125 transition-transform"></i>
+                    <h3 class="font-bold text-sm">AWS Academy Graduate - Cloud Foundations</h3>
+                </div>
+                <!-- Cert 3 -->
+                <div class="cert-card glass-panel p-6 rounded-2xl text-center cursor-pointer hover:shadow-[0_0_20px_rgba(102,252,241,0.3)] transition-all group" onclick="openModal('Google Cloud', '<div class=\'flex flex-col items-center\'><i class=\'fab fa-google text-6xl text-cyan mb-6\'></i><h3 class=\'text-2xl font-bold mb-2\'>Google Cloud Skills Boost</h3><p class=\'text-gray-400 mb-6\'>15+ skill badges across 45+ hands-on labs.</p></div>')">
+                    <i class="fab fa-google text-4xl text-cyan mb-4 group-hover:scale-125 transition-transform"></i>
+                    <h3 class="font-bold text-sm">Google Cloud Skills Boost: 15+ Badges</h3>
+                </div>
+                <!-- Cert 4 -->
+                <div class="cert-card glass-panel p-6 rounded-2xl text-center cursor-pointer hover:shadow-[0_0_20px_rgba(192,38,211,0.3)] transition-all group" onclick="openModal('LeetCode & Programming', '<div class=\'flex flex-col items-center\'><i class=\'fas fa-code text-6xl text-purple mb-6\'></i><h3 class=\'text-2xl font-bold mb-4\'>Achievements</h3><ul class=\'text-left text-gray-300 space-y-3\'><li><i class=\'fas fa-check text-cyan mr-2\'></i>LeetCode: 100+ problems solved across complex data structures.</li><li><i class=\'fas fa-check text-cyan mr-2\'></i>Programming Certificates: Beginner and Intermediate level certificates in Java, C, and Python.</li></ul></div>')">
+                    <i class="fas fa-trophy text-4xl text-purple mb-4 group-hover:scale-125 transition-transform"></i>
+                    <h3 class="font-bold text-sm">LeetCode 100+ & Programming Certs</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Terminal Style) -->
+        <section id="contact" class="min-h-screen py-20 flex flex-col justify-center items-center relative">
+            <h2 class="section-title text-4xl md:text-5xl font-bold mb-12 text-center"><span class="text-cyan font-mono text-3xl mr-2">06.</span> Execute Contact</h2>
+            
+            <div class="w-full max-w-3xl glass-panel rounded-xl overflow-hidden shadow-2xl border border-gray-700/50">
+                <!-- Terminal Header -->
+                <div class="bg-gray-900 px-4 py-2 flex items-center border-b border-gray-800">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="mx-auto text-xs font-mono text-gray-500">vikas@nexus:~</div>
+                </div>
+                <!-- Terminal Body -->
+                <div class="p-6 md:p-8 bg-obsidian/90 font-mono text-sm md:text-base relative overflow-hidden">
+                    <div id="contact-success" class="absolute inset-0 bg-obsidian/95 z-20 flex-col justify-center items-center hidden">
+                        <i class="fas fa-rocket text-6xl text-purple mb-4 animate-bounce"></i>
+                        <h3 class="text-2xl text-cyan font-bold mb-2">Message Dispatched!</h3>
+                        <p class="text-gray-400">Connection established successfully.</p>
+                        <button onclick="document.getElementById('contact-success').classList.add('hidden')" class="mt-6 px-4 py-2 border border-cyan text-cyan rounded hover:bg-cyan/20">Return</button>
+                    </div>
+
+                    <p class="text-green-400 mb-6">root@nexus:~$ ./initiate_comm.sh <span class="text-gray-500">--target vikasingh9989@gmail.com</span></p>
+                    
+                    <form id="contact-form" action="https://formspree.io/f/placeholder_replace_me" method="POST" class="space-y-6 text-cyan">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="flex-1">
+                                <label class="block mb-2">const name =</label>
+                                <input type="text" name="name" required placeholder="'Your Name'" class="w-full bg-transparent border-b border-gray-700 focus:border-cyan outline-none py-2 text-white placeholder-gray-600 transition-colors">
+                            </div>
+                            <div class="flex-1">
+                                <label class="block mb-2">const email =</label>
+                                <input type="email" name="email" required placeholder="'your@email.com'" class="w-full bg-transparent border-b border-gray-700 focus:border-cyan outline-none py-2 text-white placeholder-gray-600 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block mb-2">const message =</label>
+                            <textarea name="message" required rows="4" placeholder="`Your message here...`" class="w-full bg-transparent border-b border-gray-700 focus:border-cyan outline-none py-2 text-white placeholder-gray-600 transition-colors resize-none"></textarea>
+                        </div>
+                        <div class="flex justify-between items-center pt-4">
+                            <span class="text-gray-500 text-xs">// Form data will be sent via Formspree API</span>
+                            <button type="submit" class="px-6 py-2 bg-transparent border border-cyan text-cyan hover:bg-cyan hover:text-obsidian font-bold transition-all flex items-center gap-2 group">
+                                send() <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <footer class="mt-24 text-center font-mono text-sm text-gray-500">
+                <p>Designed & Engineered by Vikas Babu © 2026</p>
+                <p class="mt-2">Built with <span class="text-cyan">HTML</span>, <span class="text-purple">Tailwind</span> & <span class="text-yellow-500">GSAP</span></p>
+            </footer>
+        </section>
+
+    </div>
+
+    <!-- Physics-based Modal Container -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] bg-obsidian/80 backdrop-blur-sm hidden flex-col justify-center items-center perspective-1000">
+        <div id="modal-content" class="glass-panel p-8 md:p-12 rounded-2xl max-w-2xl w-[90%] md:w-full relative shadow-[0_0_50px_rgba(102,252,241,0.2)] border border-cyan/30 transform scale-95 opacity-0">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition-colors text-2xl z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 id="modal-title" class="text-3xl md:text-4xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan to-purple">Title</h2>
+            <div id="modal-body" class="text-lg text-gray-800 dark:text-gray-200">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
