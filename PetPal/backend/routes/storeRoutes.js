@@ -1,0 +1,10 @@
+import express from "express";
+import { getAllStores, getStoreById, requestStore, getMyStore, updateMyStore } from "../controllers/storeController.js";
+import userAuth from "../middleware/userAuth.js";
+const r = express.Router();
+r.get("/", getAllStores);
+r.get("/mine", userAuth, getMyStore);
+r.get("/:id", getStoreById);
+r.post("/request", userAuth, requestStore);
+r.put("/mine", userAuth, updateMyStore);
+export default r;

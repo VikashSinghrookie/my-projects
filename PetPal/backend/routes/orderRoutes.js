@@ -1,0 +1,10 @@
+import express from "express";
+import { placeOrder, getMyOrders, getOrderById, cancelOrder } from "../controllers/orderController.js";
+import userAuth from "../middleware/userAuth.js";
+const r = express.Router();
+r.use(userAuth);
+r.post("/place", placeOrder);
+r.get("/", getMyOrders);
+r.get("/:id", getOrderById);
+r.put("/:id/cancel", cancelOrder);
+export default r;

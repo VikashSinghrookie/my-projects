@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand: 160 84% 39%;
+    --brand-light: 160 84% 96%;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#F7F8F5] text-slate-800 font-sans;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
+
+  ::selection { @apply bg-emerald-200 text-emerald-900; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold
+           rounded-xl shadow-sm hover:shadow-md transition-all duration-200
+           active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           border border-slate-200 hover:border-emerald-300
+           text-slate-700 hover:text-emerald-700 hover:bg-emerald-50
+           text-sm font-semibold rounded-xl transition-all duration-200
+           active:scale-[0.97];
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm
+           hover:shadow-md transition-all duration-200;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50
+           text-sm text-slate-800 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:ring-emerald-400/40
+           focus:border-emerald-400 transition;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-[10px] font-bold
+           uppercase tracking-wider px-2.5 py-0.5 rounded-full;
+  }
+
+  .page-wrapper {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl font-black text-slate-900 tracking-tight;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-slate-200 rounded-xl;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Custom animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp    { animation: fadeUp  0.4s ease both; }
+.animate-fadeIn    { animation: fadeIn  0.3s ease both; }
+.animate-scaleIn   { animation: scaleIn 0.25s ease both; }
+.animate-slideDown { animation: slideDown 0.2s ease both; }
+
+/* Staggered grid children */
+.stagger > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger > *:nth-child(2)  { animation-delay: 60ms; }
+.stagger > *:nth-child(3)  { animation-delay: 120ms; }
+.stagger > *:nth-child(4)  { animation-delay: 180ms; }
+.stagger > *:nth-child(5)  { animation-delay: 240ms; }
+.stagger > *:nth-child(6)  { animation-delay: 300ms; }
+.stagger > *:nth-child(7)  { animation-delay: 360ms; }
+.stagger > *:nth-child(8)  { animation-delay: 420ms; }
+.stagger > *:nth-child(9)  { animation-delay: 480ms; }

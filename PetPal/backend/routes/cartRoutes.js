@@ -1,0 +1,11 @@
+import express from "express";
+import { getCart, addToCart, updateCartItem, removeFromCart, clearCart } from "../controllers/cartController.js";
+import userAuth from "../middleware/userAuth.js";
+const r = express.Router();
+r.use(userAuth);
+r.get("/", getCart);
+r.post("/add", addToCart);
+r.put("/update", updateCartItem);
+r.delete("/item/:productId", removeFromCart);
+r.delete("/clear", clearCart);
+export default r;

@@ -1,0 +1,11 @@
+import express from "express";
+import { getAllProducts, getProductById, createProduct, updateProduct, deleteProduct, getMyProducts } from "../controllers/productController.js";
+import userAuth from "../middleware/userAuth.js";
+const r = express.Router();
+r.get("/", getAllProducts);
+r.get("/mine", userAuth, getMyProducts);
+r.get("/:id", getProductById);
+r.post("/", userAuth, createProduct);
+r.put("/:id", userAuth, updateProduct);
+r.delete("/:id", userAuth, deleteProduct);
+export default r;
