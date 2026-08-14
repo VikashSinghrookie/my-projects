@@ -58,7 +58,7 @@ export const AuthProvider = ({ children }) => {
 
     toast.success("Logged out successfully");
 
-    socket.disconnect();
+    socket?.disconnect();
   };
 
   const updateProfile = async (body) => {
